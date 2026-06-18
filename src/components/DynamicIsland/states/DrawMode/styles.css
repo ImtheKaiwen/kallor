@@ -1,0 +1,315 @@
+/* ======================== VERTICAL DRAW TOOLBAR ======================== */
+.draw-toolbar-vertical {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  padding: 6px 0;
+  font-family: 'Inter', sans-serif;
+  color: #fff;
+}
+
+/* ======================== MINIMIZED TOOLBAR ======================== */
+.draw-toolbar-minimized {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  background: transparent;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+
+.draw-toolbar-minimized:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.minimized-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.minimized-logo-img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+}
+
+/* ======================== TOOLBAR BUTTONS ======================== */
+.toolbar-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  flex-shrink: 0;
+}
+
+.toolbar-btn:hover {
+  background-color: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f1f5f9;
+}
+
+.tool-btn.active {
+  background: linear-gradient(135deg, #df1f1a 0%, #faad29 100%);
+  border-color: rgba(250, 173, 41, 0.45);
+  color: #fff;
+  box-shadow: 0 0 10px rgba(223, 31, 26, 0.4);
+}
+
+.layers-btn.active {
+  background: linear-gradient(135deg, #faad29 0%, #fbb82b 100%);
+  border-color: rgba(251, 184, 43, 0.45);
+  color: #fff;
+  box-shadow: 0 0 10px rgba(250, 173, 41, 0.35);
+}
+
+.close-btn {
+  background-color: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+}
+
+.close-btn:hover {
+  background-color: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #fff;
+}
+
+.minimize-btn {
+  background-color: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.05);
+  color: #64748b;
+}
+
+.minimize-btn:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+}
+
+.danger-btn:hover {
+  background-color: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+}
+
+/* ======================== GROUPS & SEPARATORS ======================== */
+.tools-group-vertical,
+.history-group-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: center;
+}
+
+.toolbar-header-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: center;
+}
+
+.divider-h {
+  width: 18px;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.07);
+  margin: 0;
+  flex-shrink: 0;
+}
+
+/* ======================== COLOR SELECTORS ======================== */
+.colors-group-vertical {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.color-swatch-vertical {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  flex-shrink: 0;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.15s;
+}
+
+.color-swatch-vertical:hover {
+  transform: scale(1.08);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.quick-dots-column {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+}
+
+.quick-color-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.quick-color-dot:hover {
+  transform: scale(1.22);
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.quick-color-dot.active {
+  transform: scale(1.22);
+  border-color: #ffffff;
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.6);
+}
+
+/* ======================== SIZING & OPACITY ======================== */
+.brush-sizing-vertical {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.size-btn {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+}
+
+.brush-label-vertical {
+  font-size: 8px;
+  font-weight: 800;
+  color: #64748b;
+  min-width: 24px;
+  text-align: center;
+}
+
+.opacity-slider-vertical-container {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 0;
+}
+
+.opacity-slider-vertical {
+  -webkit-appearance: slider-vertical;
+  writing-mode: bt-lr;
+  width: 6px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+  accent-color: #a78bfa;
+}
+
+/* ======================== HORIZONTAL DRAW TOOLBAR ======================== */
+.draw-toolbar-horizontal {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  padding: 0 10px;
+  font-family: 'Inter', sans-serif;
+  color: #fff;
+}
+
+.draw-toolbar-horizontal .toolbar-header-group {
+  flex-direction: row;
+  gap: 4px;
+}
+
+.draw-toolbar-horizontal .tools-group-vertical {
+  flex-direction: row;
+  gap: 4px;
+}
+
+.draw-toolbar-horizontal .colors-group-vertical {
+  flex-direction: row;
+  gap: 6px;
+}
+
+.draw-toolbar-horizontal .quick-dots-column {
+  flex-direction: row;
+  gap: 4px;
+}
+
+.draw-toolbar-horizontal .brush-sizing-vertical {
+  flex-direction: row;
+  gap: 4px;
+}
+
+.draw-toolbar-horizontal .history-group-vertical {
+  flex-direction: row;
+  gap: 4px;
+}
+
+.draw-toolbar-horizontal .divider-h {
+  width: 1px;
+  height: 18px;
+}
+
+.opacity-slider-horizontal-container {
+  width: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.opacity-slider-horizontal {
+  -webkit-appearance: none;
+  width: 44px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.opacity-slider-horizontal::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #a78bfa;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: transform 0.15s, background-color 0.15s;
+}
+
+.opacity-slider-horizontal::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  background: #c084fc;
+}

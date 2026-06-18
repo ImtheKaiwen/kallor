@@ -1,0 +1,205 @@
+/* === OVERLAY CONTAINER === */
+.fullscreen-overlay-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9985;
+}
+
+.fullscreen-overlay-container.active {
+  pointer-events: auto;
+}
+
+/* === SVG DRAWING CANVAS === */
+.svg-drawing-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+  cursor: crosshair;
+  /* Slightly opaque so Electron doesn't treat it as transparent/click-through */
+  background: rgba(0, 0, 0, 0.01);
+}
+
+/* === TEXT INPUT === */
+.svg-text-input {
+  position: absolute;
+  background: rgba(10, 15, 30, 0.96);
+  border: 1.5px solid #a78bfa;
+  border-radius: 8px;
+  color: #fff;
+  padding: 5px 10px;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  box-shadow: 0 4px 20px rgba(167, 139, 250, 0.2);
+  z-index: 9986;
+  min-width: 180px;
+}
+
+/* === MEASUREMENT CANVAS === */
+.measurement-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+  cursor: crosshair;
+  overflow: hidden;
+  user-select: none;
+  /* Slightly opaque so Electron captures mouse events (not click-through) */
+  background: rgba(0, 0, 0, 0.01);
+}
+
+/* === CROSSHAIRS === */
+.crosshair-v {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  background: rgba(34, 211, 238, 0.2);
+  pointer-events: none;
+  transition: left 0.05s linear;
+}
+
+.crosshair-h {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: rgba(34, 211, 238, 0.2);
+  pointer-events: none;
+  transition: top 0.05s linear;
+}
+
+/* === COORD TOOLTIP === */
+.coord-tooltip {
+  position: absolute;
+  background: rgba(6, 10, 20, 0.88);
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  padding: 4px 9px;
+  border-radius: 7px;
+  color: #22d3ee;
+  font-size: 10px;
+  font-weight: 600;
+  font-family: 'Inter', monospace;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(6px);
+  white-space: nowrap;
+}
+
+/* === SVG LAYERS === */
+.ruler-active-svg,
+.ruler-saved-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* === MEASUREMENT LABELS === */
+.ruler-tooltip {
+  position: absolute;
+  background: rgba(6, 10, 20, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 3px 9px;
+  border-radius: 7px;
+  color: #e2e8f0;
+  font-size: 9px;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  pointer-events: none;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(6px);
+}
+
+.ruler-tooltip.active {
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #38bdf8;
+  background: rgba(6, 10, 20, 0.95);
+}
+
+.ruler-saved-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* === CLEAR BUTTON === */
+.clear-measurements-btn {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: #fca5a5;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  padding: 8px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: all;
+  transition: all 0.2s;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+}
+
+.clear-measurements-btn:hover {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #fff;
+  transform: translateX(-50%) translateY(-1px);
+}
+
+/* === CLICK HINT OVERLAY === */
+.draw-hint-overlay {
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(10, 15, 30, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  font-size: 11px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 10px;
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+  white-space: nowrap;
+}
+
+/* === CUSTOM SCROLLBAR === */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+

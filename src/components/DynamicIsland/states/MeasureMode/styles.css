@@ -1,0 +1,99 @@
+.measure-toolbar-vertical {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  padding: 8px 0;
+  font-family: 'Inter', sans-serif;
+  color: #fff;
+}
+
+.m-close-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background-color: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.18s;
+}
+
+.m-close-btn:hover {
+  background-color: rgba(239, 68, 68, 0.22);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #fff;
+}
+
+.m-divider-v {
+  width: 20px;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.m-ruler-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(45deg, #0266c7 0%, #0ca9dc 100%);
+  border: 1px solid rgba(3, 183, 242, 0.3);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  box-shadow: 0 0 10px rgba(12, 169, 220, 0.3);
+}
+
+.m-settings-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.m-settings-btn:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+}
+
+.m-settings-btn.active {
+  background: linear-gradient(45deg, #0ca9dc 0%, #03b7f2 100%);
+  border: 1px solid rgba(3, 183, 242, 0.4);
+  color: #fff;
+  box-shadow: 0 0 10px rgba(12, 169, 220, 0.35);
+}
+
+/* ======================== HORIZONTAL MEASURE TOOLBAR ======================== */
+.measure-toolbar-horizontal {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  padding: 0 8px;
+  font-family: 'Inter', sans-serif;
+  color: #fff;
+}
+
+.measure-toolbar-horizontal .m-divider-v {
+  width: 1px;
+  height: 20px;
+}
